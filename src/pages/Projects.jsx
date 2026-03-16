@@ -3,10 +3,11 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Grid from '@mui/material/Grid';
 import Button from '@mui/material/Button';
+import Skeleton from '@mui/material/Skeleton';
 import AddIcon from '@mui/icons-material/Add';
 import { useProjects, useCreateProject } from '../hooks/queries/useProjects';
 import { useSnackbar } from '../hooks/useSnackbar';
-import { LoadingSpinner, ErrorAlert, ProjectCardSkeleton } from '../components/common';
+import { ErrorAlert } from '../components/common';
 import {
   ProjectCard,
   ProjectsFilter,
@@ -109,9 +110,9 @@ const Projects = () => {
 
       {isLoading ? (
         <Grid container spacing={3}>
-          {[1, 2, 3, 4, 5, 6].map((i) => (
-            <Grid item xs={12} sm={6} lg={4} key={i}>
-              <ProjectCardSkeleton />
+          {Array.from({ length: 6 }).map((_, i) => (
+            <Grid size={{ xs: 12, sm: 6, lg: 4 }} key={i}>
+              <Skeleton variant="rounded" height={200} />
             </Grid>
           ))}
         </Grid>
@@ -124,7 +125,7 @@ const Projects = () => {
       ) : (
         <Grid container spacing={3}>
           {filteredProjects.map((project) => (
-            <Grid item xs={12} sm={6} lg={4} key={project.id}>
+            <Grid size={{ xs: 12, sm: 6, lg: 4 }} key={project.id}>
               <ProjectCard project={project} />
             </Grid>
           ))}
